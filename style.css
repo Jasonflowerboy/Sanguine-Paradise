@@ -1,0 +1,518 @@
+
+*{
+        margin:0;
+        padding:0;
+    }
+
+    body{
+        color:white;
+        background-color: black;
+        overflow-x:hidden;
+    }
+
+.desktop-header{
+    height:15vh;
+   /* background-color: red; */
+    width:100%; /*can use width:100vw too but includes scrollbar-width*/
+    display :flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgb(21, 18, 18);
+}
+
+.left{
+    display:flex;
+    flex:1;
+   /* background-color: gainsboro; */
+    gap:20px;
+    justify-content: flex-end;
+    align-items: center;
+}
+.left h2{
+    font-family: "cinzel decorative";
+    cursor : pointer
+}
+
+.image-div{
+    height:50px;
+    width: 50px;
+    border-radius: 50%;
+}
+
+.image{
+    height:100%;
+    width:100%;
+    object-fit: cover;
+    border-radius: 50%;
+    transition: filter 0.8s;
+}
+.image:hover{
+    filter:brightness(0.8);
+}
+.middle{
+    flex:2;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    height:100%;
+    object-position: center;
+    font-size: 30px;
+}
+.middle h1 {
+    font-family: "nabla", system-ui;
+    color:rgb(190, 171, 171);
+    font-weight: bold;
+    text-decoration: line-through;
+    text-decoration-style:dashed ;
+}
+
+.right{
+    flex:1;
+    /*background-color: gray;*/
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap:20px;
+}
+
+.btn{
+    padding:15px;
+    font-weight: bold;
+    border:none;
+    border-radius: 13px;
+    display: flex;
+    align-items : center;
+    justify-content: center;
+    gap:10px;
+    background-color: rgb(0, 0, 0);
+    color:white;
+    cursor: pointer;
+    font-family: "cinzel decorative";
+    transition: transform 0.8s, opacity 0.8s;
+}
+.btn:hover{
+    transform:scale(1.05);
+    opacity: 0.9;
+}
+.insta{
+    font-size:25px;
+    font-weight: bold;
+}
+
+.linkedin-icon{
+    color:white;
+    font-weight: bold;
+    font-size: 25px;;
+}
+
+.panels{
+    height:60vh;
+    background-color: rgb(167, 71, 71);
+    width:100%; /*can use width:100vw too but includes scrollbar-width*/
+    display:flex;
+}
+/* tired doing it with using flex, but since img are inline elements, they have some spaces by default, as they
+are treated like texts, so to remove these spaces we can either convert them to block, set font-size to 0 or use flex 
+.panel-img-left{
+    width:25%;
+    height:100%;
+    object-fit: cover;
+    margin:0;
+    font-size: 0;
+    padding:0;
+}
+
+.panel-img-middle
+{
+    height:100%;
+    width:50%;
+    margin:0;
+    padding:0;
+
+} */
+
+/*flex is decided based on both content width and ratio so sometimes we set all width 0 to get solely of ratio */
+ .panel-img-left{
+   /* width:25%;
+    height:100%; align-items stretch by default */
+    flex:1 1 0;
+    object-fit: cover;
+    width:0;
+}
+
+.panel-img-middle{
+    flex:2 1 0;
+    object-fit: cover;
+    width:0;
+}
+
+.panel-img-right{
+    flex:1 1 0;
+    object-fit: cover;
+    width: 0;
+}
+
+.big-box{
+    margin:30px 0px;
+    padding:20px 0px;
+    background: url(images/2.jpg);
+    width:100%;
+    min-height:90vh;
+    display : flex;
+    justify-content: center;
+    align-items : flex-start;
+}
+
+@keyframes appear{
+    from {
+        opacity : 0;
+        transform : translateY(300px);
+    }
+    to{
+        opactiy : 1;
+        transform : translateY(0px);
+    }
+}
+
+.small-box{
+    animation: appear linear;
+    animation-timeline: view();
+    animation-range: entry 0% cover 50% ;
+    background-color: rgb(252, 2, 2);
+    max-width:800px;
+    width:70%;
+    margin: auto;
+    text-align: center;
+    padding:20px;
+    transition: background-color 1s;
+}
+.small-box:hover{
+    background-color:  rgb(196, 3, 3);
+}
+.heading{
+    padding:20px;
+    font-size:50px;
+    font-weight: bold;
+    font-family: "Eater", serif;
+}
+.small-box h2{
+    font-family: "doto", Arial, Helvetica, sans-serif;
+    text-decoration: line-through;
+    text-decoration-style:dotted ;
+    text-decoration-color:rgb(192, 32, 21);
+}
+.small-box p{
+    padding:30px;
+    line-height: 1.6;;
+}
+
+.github-div{
+    /*background-color: green;*/
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap:20px;
+}
+
+.gh-image-div{
+    height:80px;
+    width:80px;
+   /* background-color: gainsboro;*/
+}
+
+.github-icon
+{
+    font-size: 25px;
+    font-weight: bold;
+  
+}
+
+.grid-heading{
+    height:20vh;
+   /* background-color: red; */
+      margin:1ch;
+      display :flex;
+      justify-content: center;
+      align-items: center;
+}
+.grid-heading h1{
+    font-family:"doto";
+    font-size:45px;
+    text-decoration: line-through;
+    text-decoration-color: red;
+  /*  background-color: rgb(146, 24, 24); */
+    padding:10px;
+    border-top : 3px solid red;
+    border-bottom : 3px solid red;
+}
+.grid-heading p {
+    color :red;
+    font-family : "cinzel decorative";
+    font-size:12px;
+}
+.grid{
+    width:100%; /*can use width:100vw too but includes scrollbar-width*/
+    background-color: rgb(0, 0, 0);
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(300px,400px));
+    justify-content: center;
+    padding: 40px 0px;
+    gap:20px;
+}
+
+
+.card{
+  /*  background-color: rgb(20, 159, 115); */
+    height:60vh;
+    background-color: rgb(19, 19, 17);
+    border-radius: 10px;
+    transition: transform 0.8s;
+}
+.card:hover{
+    transform: scale(1.05);
+}
+.card-image-div{
+    height:75%;
+}
+
+.card-img{
+    width:100%;
+    height:100%;
+    object-fit: cover;
+    border-radius: 10px;;
+}
+
+.card-content{
+    display: flex;
+}
+
+.text-div{
+    width:70%;
+    /*background-color: red; */
+}
+
+.card-title{
+    padding:15px;
+    color: rgb(228, 210, 210);
+    font-family: "cinzel decorative";
+    font-size:23px;
+}
+
+.card-msg{
+    padding-left:60px;
+    color: gray;
+    padding-bottom: 20px;
+    /*color:rgb(197, 182, 182);*/
+}
+
+.btn-div{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+   /* background-color: rgb(133, 13, 13); */
+    width:30%;
+}
+.anchor{
+    text-decoration: none;
+    color:inherit;
+}
+
+footer{
+    text-align: center;
+    color:gray;
+    cursor: pointer;
+    padding:40px 0px;
+    font-family: "eater";
+    font-size:11px;
+}
+
+.carousel{
+    height:50vh;
+  /*  background-color: yellowgreen;
+    border:2px solid red; */
+    display:flex;
+    overflow-x: hidden; /*auot allows us also to scroll*/
+    overflow-y: hidden;
+}
+
+.carousel::-webkit-scrollbar{
+    display: none;;
+}
+@keyframes spin{
+    from{
+        transform: translateX(0);
+    }
+    to{
+        transform: translateX(-100%);
+    }
+}
+
+.group{
+    animation : spin 35s infinite linear;
+    display : flex;
+    gap:20px;
+    justify-content: center;
+    align-items: center;
+   /* background-color: aqua; */
+    padding-right : 20px;
+}
+
+.group-img-div{
+    flex : 0 0 300px;
+    height:100%;
+   /* align-content : center */
+}
+
+.group-img{
+    height:100%;
+    width:100%;
+    object-fit: cover;
+}
+
+.relative-tooltip{
+    position: relative;
+    transition: opacity 0.8s, pointer-events 1s;
+    z-index:1
+   /* transition: display 1s; cant animate display*/
+}
+
+.absolute-tooltip
+{
+  position: absolute;
+    top:-50px;
+    right:0px;
+       z-index:200;
+       
+}
+
+.video-link{
+    z-index:200;
+    border : solid 3px rgb(152, 149, 149);
+    width:100%;
+    border-radius:20px;
+    height:100%;
+  /*  display: none; */
+  opacity:0;
+  pointer-events: none;
+   transition: opacity 1s, pointer-events 1s;
+}
+
+.test-tooltip:hover .video-link{
+  /*  display:inline-block */
+  opacity : 1;
+  pointer-events: auto;
+}
+
+.relative-tooltip:hover{
+    z-index:100;
+}
+
+ .btn-div:hover .video-link{
+    opacity:1;
+    pointer-events: auto;
+}
+
+
+.finalwords{
+    transition: transform 1s;
+}
+
+.finalwords:hover {
+    transform: scale(1.1);   
+}
+
+
+@media (min-width : 1024px ) and (max-width:1300px) /*more big tabs*/
+{
+   .middle{
+        font-size : 15px;
+    }
+        .absolute-tooltip {
+    right: 0;}
+      .group{
+        animation : spin 40s linear infinite;
+    }
+}
+
+@media (min-width : 901px ) and (max-width:1023px) /* big tabs*/
+{
+    .panel-img-right{
+        display: none;
+    }
+   .middle{
+        font-size : 15px;
+    }
+        .absolute-tooltip {
+    right: 0;}
+      .group{
+        animation : spin 40s linear infinite;
+    }
+}
+   
+   
+
+
+@media (min-width:651px) and (max-width : 900px) /*small tabs*/
+{
+    .panel-img-right{
+        display: none;
+    }
+     .middle{
+        font-size : 15px;
+    }
+      .group{
+        animation : spin 40s linear infinite;
+    }
+}
+@media (min-width:501px) and (max-width : 650px) /*even small tabs*/
+{
+    .panel-img-right{
+        display: none;
+    }
+     .middle{
+        font-size : 9px;
+    }
+    .left h2{
+        font-size: 12px;
+    }
+      .group{
+        animation : spin 40s linear infinite;
+    }
+    .desktop-header .btn{
+        font-size: 8px;
+        padding:10px;
+    }
+     .group{
+        animation : spin 40s linear infinite;
+    }
+}
+
+
+
+
+@media (max-width : 500px) /*phones*/
+{
+    .left, .right{
+        display:none;
+    }
+
+    .middle{
+        font-size : 18px;
+    }
+
+    .panel-img-right, .panel-img-left{
+        display: none;
+    }
+
+    .big-box{
+        max-width: 500px;
+    }
+
+    .group{
+        animation : spin 40s linear infinite;
+    }
+
+    .absolute-tooltip {
+    right: 0;
+}
+}
