@@ -502,7 +502,11 @@ footer{
     }
 
     .middle{
-        font-size : 18px;
+        font-size : 15px;
+    }
+    .middle h1{
+        font-family: "Cinzel Decorative";
+
     }
 
     .panel-img-right, .panel-img-left{
@@ -514,7 +518,7 @@ footer{
     }
 
     .group{
-        animation : spin 30s linear infinite;
+        animation : spin 45s linear infinite;
     }
 
     .absolute-tooltip {
